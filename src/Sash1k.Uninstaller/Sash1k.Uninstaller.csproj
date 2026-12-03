@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>sash1k-uninstaller</AssemblyName>
+    <RootNamespace>Sash1k.Uninstaller</RootNamespace>
+    <Product>sash1k uninstaller</Product>
+    <AssemblyTitle>sash1k uninstaller</AssemblyTitle>
+    <Version>0.1.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\sash1k.ico</ApplicationIcon>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sash1k.Uninstaller.Core\Sash1k.Uninstaller.Core.csproj" />
+    <Resource Include="Assets\sash1k.ico" />
+  </ItemGroup>
+</Project>

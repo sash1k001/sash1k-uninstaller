@@ -1,0 +1,90 @@
+<Window x:Class="Sash1k.Uninstaller.LeftoversWindow"
+        x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Остатки приложения"
+        Width="740" Height="540" MinWidth="490" MinHeight="390"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        ResizeMode="CanResize"
+        Background="{DynamicResource WindowBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="14" Language="ru-RU"
+        UseLayoutRounding="True">
+    <Grid Margin="24" FocusManager.FocusedElement="{Binding ElementName=SelectAllBox}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,0,0,18">
+            <TextBlock Text="Остатки приложения" Style="{StaticResource PageHeading}"
+                       AutomationProperties.HeadingLevel="Level1" />
+            <TextBlock x:Name="AppName" Margin="0,4,0,0" Style="{StaticResource StatusText}" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+            <Grid KeyboardNavigation.TabNavigation="Continue">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Border Padding="14,9" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+                    <Grid>
+                        <CheckBox x:Name="SelectAllBox" Content="Выбрать всё" MinHeight="25" FontWeight="SemiBold"
+                                  Style="{StaticResource InlineCheckBox}" IsThreeState="True" />
+                        <Rectangle Width="10" Height="2" Margin="6.5,0,0,0" RadiusX="1" RadiusY="1"
+                                   HorizontalAlignment="Left" VerticalAlignment="Center"
+                                   Fill="{DynamicResource AccentBrush}" IsHitTestVisible="False">
+                            <Rectangle.Style>
+                                <Style TargetType="Rectangle">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=SelectAllBox, Path=IsChecked}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Rectangle.Style>
+                        </Rectangle>
+                    </Grid>
+                </Border>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ItemsControl x:Name="Choices" AutomationProperties.Name="Найденные остатки">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="14,9" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+                                    <CheckBox MinHeight="35" Style="{StaticResource InlineCheckBox}"
+                                              IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                              AutomationProperties.Name="{Binding AccessibleName}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding KindLabel}" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding Item.Location}" Margin="0,3,0,0"
+                                                       Style="{StaticResource StatusText}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </CheckBox>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2" Margin="0,18,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="SelectionCount" Margin="0,0,12,0" VerticalAlignment="Center"
+                       Style="{StaticResource StatusText}" AutomationProperties.LiveSetting="Polite" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Content="Пропустить" IsCancel="True" MinHeight="44" Margin="0,0,10,0"
+                        Style="{StaticResource SecondaryButton}" />
+                <Button x:Name="ConfirmButton" Content="Удалить выбранное" IsDefault="True"
+                        Style="{StaticResource MainActionButton}" IsEnabled="False"
+                        Click="OnConfirmClicked" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
