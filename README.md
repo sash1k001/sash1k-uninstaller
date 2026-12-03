@@ -2,6 +2,12 @@
 
 Утилита для Windows, которая удаляет программы и приложения Microsoft Store и помогает очистить то, что осталось после удаления.
 
+## Скачать
+
+**[Скачать для Windows x64 (.exe)](https://github.com/sash1k001/sash1k-uninstaller/releases/latest/download/sash1k-uninstaller.exe)**
+
+Скачайте и запустите `sash1k-uninstaller.exe`. Среда .NET уже включена в файл. [Описание последнего выпуска](https://github.com/sash1k001/sash1k-uninstaller/releases/latest).
+
 ![Список установленных программ в sash1k uninstaller](docs/images/sash1k-uninstaller.png)
 
 ## Возможности
